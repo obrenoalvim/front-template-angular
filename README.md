@@ -2,6 +2,8 @@ English | [Português](README.pt.md)
 
 # front-template-angular
 
+[![CI](https://github.com/obrenoalvim/front-template-angular/actions/workflows/ci.yml/badge.svg)](https://github.com/obrenoalvim/front-template-angular/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A clone-and-go base for new frontend projects: Angular with standalone components, Signals, and zoneless change detection; SSR; Tailwind CSS v4; a copy-in UI kit; i18n; dark mode; client-side auth against a REST API; and Docker, all wired together and tested end to end, including a live integration check against [back-template-nest](https://github.com/obrenoalvim/back-template-nest)'s real endpoints. Clone it, point `API_BASE_URL` at your backend, and start on your first feature instead of your fifth auth integration.
 
 ## Stack
