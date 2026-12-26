@@ -37,7 +37,7 @@ export class AuthStorage {
     // protected route directly (a fresh navigation, e.g. a page refresh)
     // gets server-rendered as logged-out and incorrectly redirected to
     // /login, even though the client-side session is perfectly valid.
-    document.cookie = `${SESSION_COOKIE}=1; path=/; max-age=${60 * 60 * 24 * 7}; samesite=lax`;
+    this.markSession();
   }
 
   /** Updates just the tokens after a silent refresh — the user object doesn't change. */
@@ -45,6 +45,11 @@ export class AuthStorage {
     if (!this.isBrowser()) return;
     localStorage.setItem(TOKEN_KEY, token);
     localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+    this.markSession();
+  }
+
+  private markSession(): void {
+    document.cookie = `${SESSION_COOKIE}=1; path=/; max-age=${60 * 60 * 24 * 30}; samesite=lax`;
   }
 
   clear(): void {
