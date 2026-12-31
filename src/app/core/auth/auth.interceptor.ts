@@ -2,6 +2,7 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Subject, catchError, switchMap, take, throwError } from 'rxjs';
+import { ApiError } from '../api/api-error';
 import { AuthService } from './auth.service';
 import { AuthStorage } from './auth-storage';
 
@@ -33,9 +34,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
             isRefreshing = false;
             refreshed$.next(res.accessToken);
           },
-          error: () => {
+          error: (refreshError: unknown) => {
             isRefreshing = false;
-            authService.logout();
+            if (refreshError instanceof ApiError && refreshError.status === 401)
+              authService.logout();
             refreshed$.next(''); // wake up anyone waiting so they fail through, not hang
           },
         });

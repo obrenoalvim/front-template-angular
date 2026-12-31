@@ -76,6 +76,10 @@
     "typescript-eslint": "8.59.2"
   },
   "overrides": {
-    "tar": "^8.0.2"
+    "tar": "^8.0.2",
+    "beasties": "^0.5.7",
+    "jest-environment-jsdom": {
+      "parse5": "^8.1.1"
+    }
   }
 }

@@ -88,4 +88,22 @@ describe('authInterceptor', () => {
     expect(logoutSpy).toHaveBeenCalled();
     expect(caughtError).toBeTruthy();
   });
+
+  it('keeps the session when the refresh could not reach the server', () => {
+    const { http, httpMock, storage, authService } = setup();
+    jest.spyOn(storage, 'getToken').mockReturnValue('expired-token');
+    jest.spyOn(storage, 'getRefreshToken').mockReturnValue('refresh-token-1');
+    const logoutSpy = jest.spyOn(authService, 'logout').mockImplementation(() => undefined);
+
+    let caughtError: unknown;
+    http.get('/protected').subscribe({ error: (err: unknown) => (caughtError = err) });
+
+    httpMock
+      .expectOne('/protected')
+      .flush({ message: 'Unauthorized' }, { status: 401, statusText: 'Unauthorized' });
+    httpMock.expectOne((r) => r.url.includes('/auth/refresh')).error(new ProgressEvent('error'));
+
+    expect(logoutSpy).not.toHaveBeenCalled();
+    expect(caughtError).toBeTruthy();
+  });
 });
