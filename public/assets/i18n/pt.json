@@ -32,7 +32,11 @@
       "submit": "Enviar link de redefinição",
       "success": "Se esse email existir, um link foi enviado."
     },
-    "resetPassword": { "title": "Redefinir sua senha", "submit": "Redefinir senha" },
+    "resetPassword": {
+      "title": "Redefinir sua senha",
+      "submit": "Redefinir senha",
+      "success": "Senha redefinida. Você já pode entrar."
+    },
     "fields": {
       "name": "Nome",
       "email": "Email",
@@ -97,5 +101,12 @@
     "title": "Página não encontrada",
     "description": "A página que você procura não existe."
   },
-  "theme": { "toggle": "Alternar modo escuro" }
+  "theme": { "toggle": "Alternar modo escuro" },
+  "errors": {
+    "generic": "Algo deu errado. Tente novamente.",
+    "loadFailed": "Não foi possível carregar esta lista.",
+    "wrongPassword": "A senha atual está incorreta.",
+    "invalidResetLink": "Este link de redefinição é inválido ou expirou.",
+    "retry": "Tentar de novo"
+  }
 }

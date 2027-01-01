@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { ApiError } from '../../../core/api/api-error';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ToastService } from '../../../core/toast/toast.service';
 import { LocaleNavService } from '../../../core/i18n/locale-nav.service';
@@ -43,10 +44,17 @@ export class ResetPassword {
     // `password` for the user-facing label, mapped here at the call site.
     this.auth.resetPassword(token, password).subscribe({
       next: () => {
-        this.toast.success(this.translate.instant('auth.toasts.loginSuccess'));
+        this.toast.success(this.translate.instant('auth.resetPassword.success'));
         this.nav.navigate('/login');
       },
-      error: () => this.toast.error(this.translate.instant('auth.toasts.loginError')),
+      error: (err: unknown) =>
+        this.toast.error(
+          this.translate.instant(
+            err instanceof ApiError && [400, 401, 404].includes(err.status)
+              ? 'errors.invalidResetLink'
+              : 'errors.generic',
+          ),
+        ),
     });
   }
 }

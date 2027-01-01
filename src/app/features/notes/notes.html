@@ -15,7 +15,14 @@
     </form>
   </app-card>
 
-  @if (notesResource.isLoading()) {
+  @if (notesResource.status() === 'error') {
+    <p role="alert" class="text-sm text-red-600 dark:text-red-400">
+      {{ 'errors.loadFailed' | translate }}
+    </p>
+    <app-button variant="secondary" (click)="notesResource.reload()">{{
+      'errors.retry' | translate
+    }}</app-button>
+  } @else if (notesResource.isLoading()) {
     <p class="text-sm text-gray-500">…</p>
   } @else if (sortedNotes().length === 0) {
     <p class="text-sm text-gray-500">{{ 'notes.empty' | translate }}</p>

@@ -81,6 +81,22 @@ describe('Login', () => {
         { status: 401, statusText: 'Unauthorized' },
       );
 
-    expect(errorSpy).toHaveBeenCalled();
+    expect(errorSpy).toHaveBeenCalledWith('auth.toasts.loginError');
+  });
+
+  it('shows a generic error toast when the server fails', () => {
+    const fixture = TestBed.createComponent(Login);
+    fixture.detectChanges();
+    const toast = TestBed.inject(ToastService);
+    const errorSpy = jest.spyOn(toast, 'error');
+
+    fixture.componentInstance.form.setValue({ email: 'a@b.com', password: 'password123' });
+    fixture.componentInstance.submit();
+
+    httpMock
+      .expectOne('https://api.example.com/auth/login')
+      .flush({ error: { message: 'Down' } }, { status: 503, statusText: 'Service Unavailable' });
+
+    expect(errorSpy).toHaveBeenCalledWith('errors.generic');
   });
 });
