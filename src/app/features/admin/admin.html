@@ -2,7 +2,14 @@
   <h1 class="text-xl font-semibold">{{ 'admin.title' | translate }}</h1>
 
   <app-card>
-    @if (usersResource.isLoading()) {
+    @if (usersResource.status() === 'error') {
+      <p role="alert" class="mb-4 text-sm text-red-600 dark:text-red-400">
+        {{ 'errors.loadFailed' | translate }}
+      </p>
+      <app-button variant="secondary" (click)="usersResource.reload()">{{
+        'errors.retry' | translate
+      }}</app-button>
+    } @else if (usersResource.isLoading()) {
       <p class="text-sm text-gray-500">…</p>
     } @else {
       <table class="w-full text-left text-sm">
@@ -13,7 +20,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (user of usersResource.value(); track user.id) {
+          @for (user of usersResource.hasValue() ? usersResource.value() : []; track user.id) {
             <tr>
               <td class="py-2">{{ user.email }}</td>
               <td class="py-2">{{ user.role }}</td>

@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Dialog } from '@angular/cdk/dialog';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { ApiError } from '../../core/api/api-error';
 import { AuthService } from '../../core/auth/auth.service';
 import { ToastService } from '../../core/toast/toast.service';
 import { LocaleNavService } from '../../core/i18n/locale-nav.service';
@@ -63,7 +64,14 @@ export class Account {
         this.toast.success(this.translate.instant('account.password.success'));
         this.passwordForm.reset();
       },
-      error: () => this.toast.error(this.translate.instant('auth.toasts.loginError')),
+      error: (err: unknown) =>
+        this.toast.error(
+          this.translate.instant(
+            err instanceof ApiError && err.status === 401
+              ? 'errors.wrongPassword'
+              : 'errors.generic',
+          ),
+        ),
     });
   }
 
@@ -82,7 +90,14 @@ export class Account {
           this.toast.success(this.translate.instant('account.danger.success'));
           this.nav.navigate('/');
         },
-        error: () => this.toast.error(this.translate.instant('auth.toasts.loginError')),
+        error: (err: unknown) =>
+          this.toast.error(
+            this.translate.instant(
+              err instanceof ApiError && err.status === 401
+                ? 'errors.wrongPassword'
+                : 'errors.generic',
+            ),
+          ),
       });
     });
   }

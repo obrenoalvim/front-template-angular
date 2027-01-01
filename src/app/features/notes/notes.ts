@@ -43,7 +43,7 @@ export class Notes {
   });
 
   protected readonly sortedNotes = computed<Note[]>(() => {
-    const notes = this.notesResource.value() ?? [];
+    const notes = this.notesResource.hasValue() ? this.notesResource.value() : [];
     const key = this.sortKey();
     const dir = this.sortAsc() ? 1 : -1;
     return [...notes].sort((a, b) => (a[key] > b[key] ? dir : a[key] < b[key] ? -dir : 0));
@@ -71,7 +71,7 @@ export class Notes {
         this.form.reset({ title: '', content: '' });
         this.notesResource.reload();
       },
-      error: () => this.toast.error(this.translate.instant('auth.toasts.loginError')),
+      error: () => this.toast.error(this.translate.instant('errors.generic')),
     });
   }
 
@@ -83,7 +83,10 @@ export class Notes {
       cancelLabel: this.translate.instant('account.danger.cancelAction'),
     }).subscribe((confirmed) => {
       if (!confirmed) return;
-      this.notesService.remove(note.id).subscribe(() => this.notesResource.reload());
+      this.notesService.remove(note.id).subscribe({
+        next: () => this.notesResource.reload(),
+        error: () => this.toast.error(this.translate.instant('errors.generic')),
+      });
     });
   }
 }

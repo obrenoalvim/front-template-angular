@@ -32,7 +32,11 @@
       "submit": "Send reset link",
       "success": "If that email exists, a reset link was sent."
     },
-    "resetPassword": { "title": "Reset your password", "submit": "Reset password" },
+    "resetPassword": {
+      "title": "Reset your password",
+      "submit": "Reset password",
+      "success": "Password reset. You can log in now."
+    },
     "fields": {
       "name": "Name",
       "email": "Email",
@@ -93,5 +97,12 @@
     "title": "Page not found",
     "description": "The page you're looking for doesn't exist."
   },
-  "theme": { "toggle": "Toggle dark mode" }
+  "theme": { "toggle": "Toggle dark mode" },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "loadFailed": "Could not load this list.",
+    "wrongPassword": "The current password is incorrect.",
+    "invalidResetLink": "This reset link is invalid or has expired.",
+    "retry": "Try again"
+  }
 }

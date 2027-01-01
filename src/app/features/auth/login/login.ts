@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { ApiError } from '../../../core/api/api-error';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ToastService } from '../../../core/toast/toast.service';
 import { LocaleNavService } from '../../../core/i18n/locale-nav.service';
@@ -41,7 +42,14 @@ export class Login {
         this.toast.success(this.translate.instant('auth.toasts.loginSuccess'));
         this.nav.navigate('/dashboard');
       },
-      error: () => this.toast.error(this.translate.instant('auth.toasts.loginError')),
+      error: (err: unknown) =>
+        this.toast.error(
+          this.translate.instant(
+            err instanceof ApiError && err.status === 401
+              ? 'auth.toasts.loginError'
+              : 'errors.generic',
+          ),
+        ),
     });
   }
 }
