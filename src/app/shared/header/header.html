@@ -1,6 +1,8 @@
-<header class="flex items-center justify-between border-b px-4 py-3 dark:border-gray-700">
+<header
+  class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-4 py-3 dark:border-gray-700"
+>
   <a appLocaleLink="/" class="font-semibold">front-template-angular</a>
-  <nav class="flex items-center gap-4 text-sm">
+  <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
     @if (auth.isAuthenticated()) {
       <a appLocaleLink="/dashboard">{{ 'nav.dashboard' | translate }}</a>
       <a appLocaleLink="/notes">{{ 'nav.notes' | translate }}</a>

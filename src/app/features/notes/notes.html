@@ -32,22 +32,40 @@
         <th
           cdk-header-cell
           *cdkHeaderCellDef
-          (click)="sortBy('title')"
-          class="cursor-pointer py-2 font-medium"
+          [attr.aria-sort]="ariaSort('title')"
+          class="py-2 font-medium"
         >
-          {{ 'notes.columns.title' | translate }}
+          <button
+            type="button"
+            (click)="sortBy('title')"
+            class="cursor-pointer rounded text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+          >
+            {{ 'notes.columns.title' | translate }}
+            @if (sortKey() === 'title') {
+              <span aria-hidden="true" class="ml-1">{{ sortAsc() ? '↑' : '↓' }}</span>
+            }
+          </button>
         </th>
-        <td cdk-cell *cdkCellDef="let note" class="py-2">{{ note.title }}</td>
+        <td cdk-cell *cdkCellDef="let note" class="py-2 wrap-anywhere">{{ note.title }}</td>
       </ng-container>
 
       <ng-container cdkColumnDef="createdAt">
         <th
           cdk-header-cell
           *cdkHeaderCellDef
-          (click)="sortBy('createdAt')"
-          class="cursor-pointer py-2 font-medium"
+          [attr.aria-sort]="ariaSort('createdAt')"
+          class="py-2 font-medium"
         >
-          {{ 'notes.columns.createdAt' | translate }}
+          <button
+            type="button"
+            (click)="sortBy('createdAt')"
+            class="cursor-pointer rounded text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+          >
+            {{ 'notes.columns.createdAt' | translate }}
+            @if (sortKey() === 'createdAt') {
+              <span aria-hidden="true" class="ml-1">{{ sortAsc() ? '↑' : '↓' }}</span>
+            }
+          </button>
         </th>
         <td cdk-cell *cdkCellDef="let note" class="py-2">{{ note.createdAt | date }}</td>
       </ng-container>

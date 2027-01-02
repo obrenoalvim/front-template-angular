@@ -54,6 +54,11 @@ export class Notes {
     content: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   });
 
+  protected ariaSort(key: SortKey): 'ascending' | 'descending' | null {
+    if (this.sortKey() !== key) return null;
+    return this.sortAsc() ? 'ascending' : 'descending';
+  }
+
   sortBy(key: SortKey): void {
     if (this.sortKey() === key) {
       this.sortAsc.update((v) => !v);
