@@ -58,4 +58,50 @@ describe('Notes', () => {
 
     expect(errorSpy).toHaveBeenCalledWith('errors.generic');
   });
+
+  it('sorts by title through the header buttons and marks the active column with aria-sort', async () => {
+    const zeta: Note = {
+      id: '1',
+      title: 'Zeta',
+      content: 'Body',
+      createdAt: '2026-01-01T00:00:00Z',
+    };
+    const alpha: Note = {
+      id: '2',
+      title: 'Alpha',
+      content: 'Body',
+      createdAt: '2025-06-01T00:00:00Z',
+    };
+    const fixture = TestBed.createComponent(Notes);
+    fixture.detectChanges();
+    httpMock.expectOne('https://api.example.com/notes').flush([zeta, alpha]);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const el: HTMLElement = fixture.nativeElement;
+    const titleTh = () => el.querySelectorAll('th')[0];
+    const dateTh = () => el.querySelectorAll('th')[1];
+    const titleButton = () => titleTh().querySelector('button') as HTMLButtonElement;
+    const rowTitles = () =>
+      Array.from(el.querySelectorAll('tbody tr')).map((tr) =>
+        tr.querySelector('td')?.textContent?.trim(),
+      );
+
+    expect(dateTh().getAttribute('aria-sort')).toBe('descending');
+    expect(dateTh().querySelector('span[aria-hidden="true"]')?.textContent?.trim()).toBe('↓');
+    expect(titleTh().hasAttribute('aria-sort')).toBe(false);
+    expect(rowTitles()).toEqual(['Zeta', 'Alpha']);
+
+    titleButton().click();
+    fixture.detectChanges();
+    expect(titleTh().getAttribute('aria-sort')).toBe('ascending');
+    expect(titleTh().querySelector('span[aria-hidden="true"]')?.textContent?.trim()).toBe('↑');
+    expect(dateTh().hasAttribute('aria-sort')).toBe(false);
+    expect(rowTitles()).toEqual(['Alpha', 'Zeta']);
+
+    titleButton().click();
+    fixture.detectChanges();
+    expect(titleTh().getAttribute('aria-sort')).toBe('descending');
+    expect(rowTitles()).toEqual(['Zeta', 'Alpha']);
+  });
 });

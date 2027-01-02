@@ -22,7 +22,7 @@
         <tbody>
           @for (user of usersResource.hasValue() ? usersResource.value() : []; track user.id) {
             <tr>
-              <td class="py-2">{{ user.email }}</td>
+              <td class="py-2 wrap-anywhere">{{ user.email }}</td>
               <td class="py-2">{{ user.role }}</td>
             </tr>
           }

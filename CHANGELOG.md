@@ -13,3 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Login, account and reset password show the message that matches the failure (wrong password, invalid reset link, or a generic error) instead of always saying the credentials are invalid.
 - Failed note changes and forgot-password requests show an error toast instead of failing silently.
 - Notes and admin lists show an error with a retry button when they fail to load, instead of breaking the page.
+- Notes table headers are keyboard-operable buttons that expose the active sort order with `aria-sort` and a visible arrow.
+- Pages keep a 16 px side margin on phones instead of touching the screen edges.
+- The header and navigation wrap onto more lines on small screens instead of scrolling the page sideways.
+- Long note titles and admin e-mails break inside their cell instead of widening the table.
