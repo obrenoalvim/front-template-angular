@@ -17,3 +17,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Pages keep a 16 px side margin on phones instead of touching the screen edges.
 - The header and navigation wrap onto more lines on small screens instead of scrolling the page sideways.
 - Long note titles and admin e-mails break inside their cell instead of widening the table.
+- Note titles sort alphabetically, ignoring letter case and accents, instead of by character code.

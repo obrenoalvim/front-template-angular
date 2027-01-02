@@ -104,4 +104,33 @@ describe('Notes', () => {
     expect(titleTh().getAttribute('aria-sort')).toBe('descending');
     expect(rowTitles()).toEqual(['Zeta', 'Alpha']);
   });
+
+  it('sorts titles alphabetically, ignoring letter case and accents', async () => {
+    const notes: Note[] = [
+      { id: '1', title: 'Zebra', content: 'Body', createdAt: '2026-01-01T00:00:00Z' },
+      { id: '2', title: 'abacaxi', content: 'Body', createdAt: '2026-01-02T00:00:00Z' },
+      { id: '3', title: 'água', content: 'Body', createdAt: '2026-01-03T00:00:00Z' },
+    ];
+    const fixture = TestBed.createComponent(Notes);
+    fixture.detectChanges();
+    httpMock.expectOne('https://api.example.com/notes').flush(notes);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const el: HTMLElement = fixture.nativeElement;
+    const titleButton = () =>
+      el.querySelectorAll('th')[0].querySelector('button') as HTMLButtonElement;
+    const rowTitles = () =>
+      Array.from(el.querySelectorAll('tbody tr')).map((tr) =>
+        tr.querySelector('td')?.textContent?.trim(),
+      );
+
+    titleButton().click();
+    fixture.detectChanges();
+    expect(rowTitles()).toEqual(['abacaxi', 'água', 'Zebra']);
+
+    titleButton().click();
+    fixture.detectChanges();
+    expect(rowTitles()).toEqual(['Zebra', 'água', 'abacaxi']);
+  });
 });
