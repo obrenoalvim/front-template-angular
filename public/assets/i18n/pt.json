@@ -105,6 +105,7 @@
   "errors": {
     "generic": "Algo deu errado. Tente novamente.",
     "loadFailed": "Não foi possível carregar esta lista.",
+    "pageLoadFailed": "Não foi possível carregar esta página. Confira a conexão e tente de novo.",
     "wrongPassword": "A senha atual está incorreta.",
     "invalidResetLink": "Este link de redefinição é inválido ou expirou.",
     "retry": "Tentar de novo"

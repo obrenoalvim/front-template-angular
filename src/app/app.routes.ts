@@ -3,15 +3,6 @@ import { localeGuard } from './core/i18n/locale.guard';
 import { authGuard } from './core/auth/auth.guard';
 import { adminGuard } from './core/auth/admin.guard';
 import { Home } from './features/home/home';
-import { Login } from './features/auth/login/login';
-import { Register } from './features/auth/register/register';
-import { ForgotPassword } from './features/auth/forgot-password/forgot-password';
-import { ResetPassword } from './features/auth/reset-password/reset-password';
-import { Dashboard } from './features/dashboard/dashboard';
-import { Account } from './features/account/account';
-import { Notes } from './features/notes/notes';
-import { Admin } from './features/admin/admin';
-import { NotFound } from './features/not-found/not-found';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'en' },
@@ -20,21 +11,51 @@ export const routes: Routes = [
     canActivate: [localeGuard],
     children: [
       { path: '', component: Home },
-      { path: 'login', component: Login },
-      { path: 'register', component: Register },
-      { path: 'forgot-password', component: ForgotPassword },
-      { path: 'reset-password', component: ResetPassword },
+      {
+        path: 'login',
+        loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
+      },
+      {
+        path: 'register',
+        loadComponent: () => import('./features/auth/register/register').then((m) => m.Register),
+      },
+      {
+        path: 'forgot-password',
+        loadComponent: () =>
+          import('./features/auth/forgot-password/forgot-password').then((m) => m.ForgotPassword),
+      },
+      {
+        path: 'reset-password',
+        loadComponent: () =>
+          import('./features/auth/reset-password/reset-password').then((m) => m.ResetPassword),
+      },
       {
         path: '',
         canActivate: [authGuard],
         children: [
-          { path: 'dashboard', component: Dashboard },
-          { path: 'account', component: Account },
-          { path: 'notes', component: Notes },
-          { path: 'admin', component: Admin, canActivate: [adminGuard] },
+          {
+            path: 'dashboard',
+            loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+          },
+          {
+            path: 'account',
+            loadComponent: () => import('./features/account/account').then((m) => m.Account),
+          },
+          {
+            path: 'notes',
+            loadComponent: () => import('./features/notes/notes').then((m) => m.Notes),
+          },
+          {
+            path: 'admin',
+            loadComponent: () => import('./features/admin/admin').then((m) => m.Admin),
+            canActivate: [adminGuard],
+          },
         ],
       },
-      { path: '**', component: NotFound },
+      {
+        path: '**',
+        loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
+      },
     ],
   },
 ];
