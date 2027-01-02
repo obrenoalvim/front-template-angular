@@ -46,7 +46,7 @@ export class Notes {
     const notes = this.notesResource.hasValue() ? this.notesResource.value() : [];
     const key = this.sortKey();
     const dir = this.sortAsc() ? 1 : -1;
-    return [...notes].sort((a, b) => (a[key] > b[key] ? dir : a[key] < b[key] ? -dir : 0));
+    return [...notes].sort((a, b) => dir * a[key].localeCompare(b[key]));
   });
 
   readonly form = new FormGroup({
