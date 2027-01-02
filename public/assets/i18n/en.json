@@ -101,6 +101,7 @@
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "loadFailed": "Could not load this list.",
+    "pageLoadFailed": "This page could not be loaded. Check your connection and try again.",
     "wrongPassword": "The current password is incorrect.",
     "invalidResetLink": "This reset link is invalid or has expired.",
     "retry": "Try again"
